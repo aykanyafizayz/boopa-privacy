@@ -1,0 +1,351 @@
+<title>Gizlilik Politikası — Boopa</title>
+<style>
+:root{
+  --bg:#faf8fd; --panel:#ffffff; --ink:#1c1530; --muted:#6b6380; --accent:#6f42e8; --accent-soft:#efe9fd;
+  --gold:#a8720f; --gold-soft:#fbf1dc; --line:rgba(28,21,48,.12); --serif:Georgia,'Iowan Old Style','Palatino Linotype',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#150c33; --panel:#1c1240; --ink:#f1edfa; --muted:#b7aed1; --accent:#a98bff; --accent-soft:#2a1d5c;
+    --gold:#ffd23d; --gold-soft:#3a2c10; --line:rgba(241,237,250,.14); }
+}
+:root[data-theme="dark"]{ --bg:#150c33; --panel:#1c1240; --ink:#f1edfa; --muted:#b7aed1; --accent:#a98bff; --accent-soft:#2a1d5c;
+  --gold:#ffd23d; --gold-soft:#3a2c10; --line:rgba(241,237,250,.14); }
+:root[data-theme="light"]{ --bg:#faf8fd; --panel:#ffffff; --ink:#1c1530; --muted:#6b6380; --accent:#6f42e8; --accent-soft:#efe9fd;
+  --gold:#a8720f; --gold-soft:#fbf1dc; --line:rgba(28,21,48,.12); }
+
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.6; }
+.wrap{ max-width:720px; margin:0 auto; padding:0 24px 80px; }
+
+header.top{ position:sticky; top:0; background:var(--bg); z-index:5; padding:22px 0 16px; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:14px; }
+.mark{ width:34px; height:34px; border-radius:10px; flex:none;
+  background:linear-gradient(160deg,#b98cff,#6f42e8); box-shadow:inset 0 1px 1px rgba(255,255,255,.5), 0 2px 6px rgba(0,0,0,.25); }
+.top-txt{ flex:1; min-width:0; }
+.top-txt .app{ font-family:var(--serif); font-weight:700; font-size:17px; letter-spacing:.3px; }
+.top-txt .doc{ font-size:12px; color:var(--muted); }
+.langsw{ display:flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; flex:none; }
+.langsw button{ font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.5px; padding:7px 12px; border:0;
+  background:transparent; color:var(--muted); cursor:pointer; }
+.langsw button[aria-pressed="true"]{ background:var(--accent); color:#fff; }
+
+.hero{ padding:36px 0 8px; }
+.eyebrow{ font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin:0 0 10px; }
+h1{ font-family:var(--serif); font-size:32px; line-height:1.15; margin:0 0 10px; text-wrap:balance; }
+.meta{ font-size:13px; color:var(--muted); }
+
+nav.toc{ margin:28px 0 8px; padding:18px 20px; background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+nav.toc .lbl{ font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin:0 0 10px; }
+nav.toc ol{ margin:0; padding:0 0 0 20px; columns:2; column-gap:22px; }
+nav.toc li{ font-size:13.5px; margin-bottom:7px; break-inside:avoid; }
+nav.toc a{ color:var(--ink); text-decoration:none; border-bottom:1px solid transparent; }
+nav.toc a:hover, nav.toc a:focus-visible{ border-bottom-color:var(--accent); color:var(--accent); }
+
+section.clause{ padding:30px 0; border-bottom:1px solid var(--line); scroll-margin-top:76px; }
+section.clause:last-of-type{ border-bottom:0; }
+.clause h2{ font-family:var(--serif); font-size:21px; margin:0 0 4px; display:flex; align-items:baseline; gap:10px; text-wrap:balance; }
+.clause h2 .num{ font-family:var(--sans); font-size:13px; font-weight:700; color:var(--accent); }
+.clause p{ margin:12px 0; max-width:65ch; }
+.clause ul{ margin:12px 0; padding-left:22px; max-width:65ch; }
+.clause li{ margin-bottom:6px; }
+.clause a{ color:var(--accent); }
+
+.callout{ margin:16px 0; padding:16px 18px; background:var(--gold-soft); border:1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  border-radius:12px; }
+.callout .tag{ font-size:10.5px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin:0 0 6px; }
+.callout p{ margin:0; font-size:14px; }
+.callout p + p{ margin-top:8px; }
+
+table.datatab{ width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; }
+table.datatab th, table.datatab td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.datatab th{ font-size:11px; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); font-weight:700; }
+.scrolltab{ overflow-x:auto; }
+
+footer.pp{ padding:34px 0 0; }
+footer.pp .contact{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; }
+footer.pp .contact .lbl{ font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+footer.pp .contact a{ color:var(--accent); font-weight:700; text-decoration:none; }
+footer.pp .back{ display:block; text-align:center; margin-top:22px; font-size:12.5px; color:var(--muted); text-decoration:none; }
+footer.pp .back:hover{ color:var(--accent); }
+
+[data-lang-block]{ display:none; }
+[data-lang-block].active{ display:block; }
+a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+@media (max-width:520px){ nav.toc ol{ columns:1; } h1{ font-size:26px; } }
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="top-txt">
+      <div class="app">Boopa</div>
+      <div class="doc" id="docLabel">Gizlilik Politikası</div>
+    </div>
+    <div class="langsw" role="group" aria-label="Dil / Language">
+      <button type="button" id="btnTR" aria-pressed="true">TR</button>
+      <button type="button" id="btnEN" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <!-- ======================= TÜRKÇE ======================= -->
+  <div data-lang-block="tr" class="active">
+
+    <div class="hero">
+      <p class="eyebrow">Syoo Games</p>
+      <h1>Boopa Gizlilik Politikası</h1>
+      <p class="meta">Yürürlük tarihi: 8 Temmuz 2026</p>
+    </div>
+
+    <nav class="toc" aria-label="İçindekiler">
+      <p class="lbl">İçindekiler</p>
+      <ol>
+        <li><a href="#tr-1">Giriş</a></li>
+        <li><a href="#tr-2">Cihazınızda tuttuğumuz veriler</a></li>
+        <li><a href="#tr-3">Reklamlar ve Google AdMob</a></li>
+        <li><a href="#tr-4">İzinler (bildirim, titreşim, eğim)</a></li>
+        <li><a href="#tr-5">Çocukların gizliliği</a></li>
+        <li><a href="#tr-6">Verilerin paylaşımı ve satışı</a></li>
+        <li><a href="#tr-7">Haklarınız ve tercihleriniz</a></li>
+        <li><a href="#tr-8">Veri saklama ve güvenlik</a></li>
+        <li><a href="#tr-9">Bu politikadaki değişiklikler</a></li>
+        <li><a href="#tr-10">İletişim</a></li>
+      </ol>
+    </nav>
+
+    <section class="clause" id="tr-1">
+      <h2><span class="num">1</span> Giriş</h2>
+      <p>Bu gizlilik politikası, Syoo Games tarafından geliştirilen <strong>Boopa</strong> mobil oyununu ("Oyun", "Uygulama") kullandığınızda hangi verilerin nasıl işlendiğini açıklar. Boopa'yı yükleyerek veya oynayarak bu politikayı kabul etmiş olursunuz.</p>
+      <p>Boopa'nın bir kullanıcı hesabı, giriş sistemi veya sunucu tarafı veritabanı yoktur. Oyun ilerlemeniz yalnızca kendi cihazınızda tutulur.</p>
+    </section>
+
+    <section class="clause" id="tr-2">
+      <h2><span class="num">2</span> Cihazınızda tuttuğumuz veriler</h2>
+      <p>Aşağıdaki bilgiler yalnızca cihazınızın yerel depolama alanında saklanır ve tarafımıza veya herhangi bir sunucuya <strong>gönderilmez</strong>:</p>
+      <ul>
+        <li>Coin, XP, seviye ve en yüksek skor bilgileriniz</li>
+        <li>Açtığınız başarımlar, günlük görev ilerlemesi ve günlük ödül serisi</li>
+        <li>Seçtiğiniz karakter, tema ve dil tercihi</li>
+        <li>Ses/müzik/titreşim/eğim ayarlarınız</li>
+      </ul>
+      <p>Uygulamayı sildiğinizde veya uygulama verilerini temizlediğinizde bu bilgiler cihazınızdan kalıcı olarak silinir.</p>
+    </section>
+
+    <section class="clause" id="tr-3">
+      <h2><span class="num">3</span> Reklamlar ve Google AdMob</h2>
+      <p>Boopa'yı ücretsiz sunabilmek için reklam gösterir. Reklamlar <strong>Google AdMob</strong> altyapısı üzerinden sağlanır (banner, geçiş/interstitial ve ödüllü video reklamları dahil).</p>
+      <div class="callout">
+        <p class="tag">Üçüncü taraf veri işleme</p>
+        <p>Google ve AdMob reklam ağı ortakları, reklam gösterebilmek ve ölçümleyebilmek için reklam kimliği (Advertising ID), yaklaşık konum (IP adresinden türetilir, hassas GPS konumu değil), cihaz/tarayıcı bilgileri ve reklamlarla etkileşim verilerini işleyebilir.</p>
+        <p>Bu veriler Google tarafından, Google'ın kendi <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Gizlilik Politikası</a>'na göre işlenir. Boopa geliştiricisi olarak bu verilere doğrudan erişimimiz veya bu verileri saklama yetkimiz yoktur.</p>
+      </div>
+      <div class="scrolltab">
+        <table class="datatab">
+          <thead><tr><th>Veri türü</th><th>Amaç</th><th>Kiminle</th></tr></thead>
+          <tbody>
+            <tr><td>Reklam kimliği (AAID)</td><td>Reklam gösterimi ve kişiselleştirme</td><td>Google AdMob ve ağ ortakları</td></tr>
+            <tr><td>Cihaz/ağ bilgileri</td><td>Reklam sunumu, dolandırıcılık önleme</td><td>Google AdMob</td></tr>
+            <tr><td>Yaklaşık konum (IP tabanlı)</td><td>Bölgesel reklam alaka düzeyi</td><td>Google AdMob</td></tr>
+            <tr><td>Reklam etkileşimi</td><td>Ölçümleme, teklif optimizasyonu</td><td>Google AdMob</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Avrupa Ekonomik Alanı, Birleşik Krallık veya benzer düzenlemeye tabi bölgelerdeki kullanıcılara, kişiselleştirilmiş reklamlara onay vermeniz için Google'ın onay formu (User Messaging Platform) gösterilir. Tercihinizi istediğiniz zaman cihazınızın reklam ayarlarından değiştirebilirsiniz.</p>
+    </section>
+
+    <section class="clause" id="tr-4">
+      <h2><span class="num">4</span> İzinler (bildirim, titreşim, eğim)</h2>
+      <p>Boopa şu cihaz özelliklerini kullanır, hepsi <strong>tamamen yerel</strong> çalışır ve herhangi bir veri toplamaz veya iletmez:</p>
+      <ul>
+        <li><strong>Bildirimler:</strong> günlük oynama hatırlatması göstermek için (isteğe bağlı, izin verirseniz)</li>
+        <li><strong>Titreşim:</strong> oyun içi geri bildirim (zıplama, çarpışma vb.) için</li>
+        <li><strong>Cihaz eğimi (jiroskop):</strong> "eğerek oyna" kontrol modu için, isteğe bağlı olarak açabilirsiniz</li>
+      </ul>
+    </section>
+
+    <section class="clause" id="tr-5">
+      <h2><span class="num">5</span> Çocukların gizliliği</h2>
+      <p>Boopa özel olarak 13 yaş altı çocuklara yönelik olarak pazarlanmamaktadır ve genel kullanıcı kitlesi için tasarlanmıştır. Bilerek 13 yaşından küçük çocuklardan kişisel veri toplamıyoruz. Bir ebeveyn veya vası olarak çocuğunuzun bize kişisel veri sağladığını düşünüyorsanız, Bölüm 10'daki iletişim bilgilerinden bize ulaşın; söz konusu bilgiyi derhal kaldırmak için işlem yaparız.</p>
+    </section>
+
+    <section class="clause" id="tr-6">
+      <h2><span class="num">6</span> Verilerin paylaşımı ve satışı</h2>
+      <p>Syoo Games olarak kullanıcı verisi <strong>satmıyoruz</strong>. Sunucu tarafı bir hesap sistemimiz olmadığı için elimizde paylaşılacak kişisel bir veri tabanı da bulunmuyor. Reklam gösterimi için işlenen veriler yalnızca Google AdMob ve onun reklam ağı ortakları tarafından, kendi gizlilik politikaları kapsamında işlenir (bkz. Bölüm 3).</p>
+    </section>
+
+    <section class="clause" id="tr-7">
+      <h2><span class="num">7</span> Haklarınız ve tercihleriniz</h2>
+      <ul>
+        <li>Kişiselleştirilmiş reklamları, cihazınızın Ayarlar &gt; Google &gt; Reklamlar bölümünden kapatabilirsiniz.</li>
+        <li>AdMob'un işlediği veriler hakkında bilgi ve tercih yönetimi için <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Reklam Ayarları</a>'nı ziyaret edebilirsiniz.</li>
+        <li>Cihazınızda tutulan tüm oyun verilerini, uygulamayı kaldırarak veya uygulama verilerini temizleyerek anında ve tamamen silebilirsiniz.</li>
+        <li>Sunucu tarafında bir hesabınız olmadığı için ayrıca bir "veri silme talebi" göndermenize gerek yoktur.</li>
+      </ul>
+    </section>
+
+    <section class="clause" id="tr-8">
+      <h2><span class="num">8</span> Veri saklama ve güvenlik</h2>
+      <p>Cihazınızdaki oyun verileri, siz uygulamayı kaldırana veya verileri temizleyene kadar cihazınızda kalır. Bu veriler bize hiçbir zaman iletilmediği için sunucu tarafında bir saklama süremiz yoktur. AdMob tarafından işlenen verilerin saklama süresi Google'ın kendi politikalarına tabidir.</p>
+    </section>
+
+    <section class="clause" id="tr-9">
+      <h2><span class="num">9</span> Bu politikadaki değişiklikler</h2>
+      <p>Bu politikayı zaman zaman güncelleyebiliriz. Değişiklik yaptığımızda bu sayfadaki "Yürürlük tarihi" güncellenecektir. Önemli değişikliklerde uygulama içinde sizi bilgilendirebiliriz.</p>
+    </section>
+
+    <section class="clause" id="tr-10">
+      <h2><span class="num">10</span> İletişim</h2>
+      <p>Bu politikayla ilgili sorularınız için bize ulaşın:</p>
+    </section>
+
+  </div>
+
+  <!-- ======================= ENGLISH ======================= -->
+  <div data-lang-block="en">
+
+    <div class="hero">
+      <p class="eyebrow">Syoo Games</p>
+      <h1>Boopa Privacy Policy</h1>
+      <p class="meta">Effective date: July 8, 2026</p>
+    </div>
+
+    <nav class="toc" aria-label="Table of contents">
+      <p class="lbl">Contents</p>
+      <ol>
+        <li><a href="#en-1">Introduction</a></li>
+        <li><a href="#en-2">Data we keep on your device</a></li>
+        <li><a href="#en-3">Ads and Google AdMob</a></li>
+        <li><a href="#en-4">Permissions (notifications, vibration, tilt)</a></li>
+        <li><a href="#en-5">Children's privacy</a></li>
+        <li><a href="#en-6">Sharing and sale of data</a></li>
+        <li><a href="#en-7">Your rights and choices</a></li>
+        <li><a href="#en-8">Data retention and security</a></li>
+        <li><a href="#en-9">Changes to this policy</a></li>
+        <li><a href="#en-10">Contact</a></li>
+      </ol>
+    </nav>
+
+    <section class="clause" id="en-1">
+      <h2><span class="num">1</span> Introduction</h2>
+      <p>This privacy policy explains what data is processed, and how, when you use <strong>Boopa</strong> ("the Game", "the App"), developed by Syoo Games. By installing or playing Boopa, you agree to this policy.</p>
+      <p>Boopa has no user account, no login, and no server-side database. Your game progress is kept only on your own device.</p>
+    </section>
+
+    <section class="clause" id="en-2">
+      <h2><span class="num">2</span> Data we keep on your device</h2>
+      <p>The following information is stored only in your device's local storage and is <strong>never sent</strong> to us or to any server:</p>
+      <ul>
+        <li>Your coins, XP, level, and best scores</li>
+        <li>Unlocked achievements, daily mission progress, and daily-reward streak</li>
+        <li>Your chosen character, theme, and language</li>
+        <li>Your sound / music / vibration / tilt-control settings</li>
+      </ul>
+      <p>Uninstalling the app or clearing its storage permanently deletes this data from your device.</p>
+    </section>
+
+    <section class="clause" id="en-3">
+      <h2><span class="num">3</span> Ads and Google AdMob</h2>
+      <p>Boopa is free to play and shows ads through <strong>Google AdMob</strong>, including banner, interstitial, and rewarded video ads.</p>
+      <div class="callout">
+        <p class="tag">Third-party data processing</p>
+        <p>Google and AdMob's ad-network partners may process your advertising identifier (AAID), approximate location (derived from IP address, not precise GPS), device/network information, and ad-interaction data in order to serve and measure ads.</p>
+        <p>This data is processed by Google under Google's own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>. As Boopa's developer, we do not have direct access to, or the ability to store, this data ourselves.</p>
+      </div>
+      <div class="scrolltab">
+        <table class="datatab">
+          <thead><tr><th>Data type</th><th>Purpose</th><th>Shared with</th></tr></thead>
+          <tbody>
+            <tr><td>Advertising ID (AAID)</td><td>Ad delivery and personalization</td><td>Google AdMob and network partners</td></tr>
+            <tr><td>Device / network info</td><td>Ad serving, fraud prevention</td><td>Google AdMob</td></tr>
+            <tr><td>Approximate location (IP-based)</td><td>Regional ad relevance</td><td>Google AdMob</td></tr>
+            <tr><td>Ad interaction data</td><td>Measurement, bid optimization</td><td>Google AdMob</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Users in the European Economic Area, the UK, or similarly regulated regions are shown Google's consent form (User Messaging Platform) to obtain consent for personalized ads. You can change your choice at any time from your device's ad settings.</p>
+    </section>
+
+    <section class="clause" id="en-4">
+      <h2><span class="num">4</span> Permissions (notifications, vibration, tilt)</h2>
+      <p>Boopa uses the following device features, all of which run <strong>entirely on-device</strong> and collect or transmit no data:</p>
+      <ul>
+        <li><strong>Notifications:</strong> to show an optional daily play reminder, only if you grant permission</li>
+        <li><strong>Vibration:</strong> for in-game haptic feedback (jumps, hits, etc.)</li>
+        <li><strong>Device tilt (gyroscope):</strong> for the optional "tilt to steer" control mode</li>
+      </ul>
+    </section>
+
+    <section class="clause" id="en-5">
+      <h2><span class="num">5</span> Children's privacy</h2>
+      <p>Boopa is not specifically marketed to children under 13 and is designed for a general audience. We do not knowingly collect personal data from children under 13. If you are a parent or guardian and believe your child has provided us with personal data, contact us using the details in Section 10 and we will act to remove it promptly.</p>
+    </section>
+
+    <section class="clause" id="en-6">
+      <h2><span class="num">6</span> Sharing and sale of data</h2>
+      <p>Syoo Games does not sell user data. Since we have no server-side account system, we hold no personal database to share in the first place. Data processed for advertising purposes is handled solely by Google AdMob and its ad-network partners under their own privacy policies (see Section 3).</p>
+    </section>
+
+    <section class="clause" id="en-7">
+      <h2><span class="num">7</span> Your rights and choices</h2>
+      <ul>
+        <li>You can turn off personalized ads from your device's Settings &gt; Google &gt; Ads.</li>
+        <li>Visit <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ad Settings</a> to review and manage data processed by AdMob.</li>
+        <li>You can instantly and completely delete all locally stored game data by uninstalling the app or clearing its app data.</li>
+        <li>Because there is no server-side account, no separate "data deletion request" is needed.</li>
+      </ul>
+    </section>
+
+    <section class="clause" id="en-8">
+      <h2><span class="num">8</span> Data retention and security</h2>
+      <p>Data on your device remains until you uninstall the app or clear its storage. Because this data is never transmitted to us, we hold no server-side retention period for it. Data processed by AdMob is retained per Google's own policies.</p>
+    </section>
+
+    <section class="clause" id="en-9">
+      <h2><span class="num">9</span> Changes to this policy</h2>
+      <p>We may update this policy from time to time. When we do, the "Effective date" above will change. We may notify you in-app of material changes.</p>
+    </section>
+
+    <section class="clause" id="en-10">
+      <h2><span class="num">10</span> Contact</h2>
+      <p>For questions about this policy, reach us at:</p>
+    </section>
+
+  </div>
+
+  <footer class="pp">
+    <div class="contact">
+      <p class="lbl" id="contactLbl">İletişim</p>
+      <a href="mailto:syoogamesdev@gmail.com">syoogamesdev@gmail.com</a>
+    </div>
+    <a class="back" href="#top" id="backLbl">↑ Başa dön</a>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var trBtn = document.getElementById('btnTR');
+  var enBtn = document.getElementById('btnEN');
+  var blocks = document.querySelectorAll('[data-lang-block]');
+  var strings = {
+    tr: { doc:'Gizlilik Politikası', contact:'İletişim', back:'↑ Başa dön' },
+    en: { doc:'Privacy Policy', contact:'Contact', back:'↑ Back to top' }
+  };
+  function setLang(lang){
+    blocks.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang-block') === lang); });
+    trBtn.setAttribute('aria-pressed', String(lang === 'tr'));
+    enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+    document.getElementById('docLabel').textContent = strings[lang].doc;
+    document.getElementById('contactLbl').textContent = strings[lang].contact;
+    document.getElementById('backLbl').textContent = strings[lang].back;
+    document.documentElement.lang = lang;
+    try{ localStorage.setItem('boopa-pp-lang', lang); }catch(e){}
+  }
+  trBtn.addEventListener('click', function(){ setLang('tr'); });
+  enBtn.addEventListener('click', function(){ setLang('en'); });
+  var saved = null;
+  try{ saved = localStorage.getItem('boopa-pp-lang'); }catch(e){}
+  if(saved === 'en') setLang('en');
+})();
+</script>
